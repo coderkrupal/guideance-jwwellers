@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury Gold Theme */
+    --background: 48 100% 98%;
+    --foreground: 0 0% 10%;
+
+    --card: 48 50% 97%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 48 50% 97%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Champagne Gold Primary */
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft Cream Secondary */
+    --secondary: 45 30% 95%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 45 20% 90%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Rose Gold Accent */
+    --accent: 0 30% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 43 40% 85%;
+    --input: 43 40% 88%;
+    --ring: 43 74% 52%;
+
+    --radius: 0.25rem;
+
+    /* Custom Luxury Colors */
+    --gold: 43 74% 52%;
+    --gold-light: 43 60% 70%;
+    --gold-dark: 43 80% 35%;
+    --rose-gold: 0 30% 58%;
+    --ivory: 48 100% 98%;
+    --cream: 45 50% 95%;
+    --charcoal: 0 0% 10%;
+    --charcoal-light: 0 0% 25%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 52%) 0%, hsl(43 60% 70%) 50%, hsl(43 74% 52%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsla(48, 100%, 98%, 0) 0%, hsla(48, 100%, 98%, 0.8) 100%);
+    --gradient-dark: linear-gradient(180deg, hsla(0, 0%, 10%, 0.7) 0%, hsla(0, 0%, 10%, 0.9) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsla(43, 74%, 52%, 0.15);
+    --shadow-gold: 0 4px 30px -4px hsla(43, 74%, 52%, 0.3);
+    --shadow-elevated: 0 20px 50px -12px hsla(0, 0%, 0%, 0.15);
+
+    /* Typography */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-elegant: 'Cormorant Garamond', Georgia, serif;
+
+    --sidebar-background: 48 50% 97%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 43 74% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 30% 95%;
+    --sidebar-accent-foreground: 0 0% 15%;
+    --sidebar-border: 43 40% 85%;
+    --sidebar-ring: 43 74% 52%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 45 30% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 45 30% 95%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 45 20% 65%;
+
+    --accent: 0 30% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 43 74% 52%;
+
+    --gold: 43 74% 52%;
+    --gold-light: 43 60% 65%;
+    --gold-dark: 43 80% 40%;
+    --ivory: 0 0% 8%;
+    --cream: 0 0% 12%;
+    --charcoal: 45 30% 95%;
+    --charcoal-light: 45 20% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-elegant);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    @apply tracking-wide;
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gold-text {
+    @apply text-primary;
+  }
+
+  .gold-gradient-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .luxury-button {
+    @apply px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-500;
+    font-family: var(--font-elegant);
+    letter-spacing: 0.2em;
+  }
+
+  .luxury-button-primary {
+    @apply luxury-button bg-primary text-primary-foreground hover:bg-gold-dark;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .luxury-button-outline {
+    @apply luxury-button border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .luxury-card {
+    @apply bg-card rounded-sm overflow-hidden transition-all duration-500;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .luxury-card:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-4px);
+  }
+
+  .gold-underline {
+    @apply relative;
+  }
+
+  .gold-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-500;
+  }
+
+  .gold-underline:hover::after {
+    @apply w-full;
+  }
+
+  .elegant-divider {
+    @apply flex items-center justify-center gap-4 my-8;
+  }
+
+  .elegant-divider::before,
+  .elegant-divider::after {
+    content: '';
+    @apply h-px bg-border flex-1 max-w-32;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--cream));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold-light));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold));
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--gold) / 0.3);
+  color: hsl(var(--charcoal));
+}
